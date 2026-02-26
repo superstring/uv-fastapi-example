@@ -1,10 +1,16 @@
 from fastapi import Depends, FastAPI
 
+from .core.config import settings
 from .dependencies import get_query_token, get_token_header
 from .internal import admin
 from .routers import items, users
 
-app = FastAPI(dependencies=[Depends(get_query_token)])
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    debug=settings.debug,
+    dependencies=[Depends(get_query_token)],
+)
 
 
 app.include_router(users.router)
